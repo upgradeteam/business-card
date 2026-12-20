@@ -90,11 +90,11 @@ h1{animation:rise .8s .12s both;font-size:30px;line-height:1.1;margin:0;letter-s
   </section>
 
   <section class="links">
-    <a style="--i:1" class="btn main" href="tel:+998903030100"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><span data-i18n="call">Call</span><small>+998 90 303 01 00</small></span></a>
-    <a style="--i:2" class="btn" href="mailto:Mc7128580@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email<small>Mc7128580@gmail.com</small></span></a>
-    <a style="--i:3" class="btn" href="https://t.me/future_tr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l5.5 2L10 19l3-3.5 4.5 3.5z"/><path d="m8.5 13 9-6.5"/></svg><span>Telegram<small>@future_tr</small></span></a>
-    <a style="--i:4" class="btn" href="https://t.me/+ZYItLtbbK2c2NWEy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 12v-1a8 8 0 0 1 16 0v1"/><path d="M4 12h3v6H5a1 1 0 0 1-1-1zM20 12h-3v6h2a1 1 0 0 0 1-1z"/></svg><span><span data-i18n="channel">Telegram channel</span><small data-i18n="channelsub">Join the channel</small></span></a>
-    <a style="--i:5" class="btn" href="https://www.instagram.com/abror__anvarjonov" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span>Instagram<small>@abror__anvarjonov</small></span></a>
+    <a style="--i:1" class="btn main" data-kind="contact" data-name="call" href="tel:+998903030100"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span><span data-i18n="call">Call</span><small>+998 90 303 01 00</small></span></a>
+    <a style="--i:2" class="btn" data-kind="contact" data-label="Email" href="mailto:Mc7128580@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email<small>Mc7128580@gmail.com</small></span></a>
+    <a style="--i:3" class="btn" data-kind="contact" data-label="Telegram" href="https://t.me/future_tr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l5.5 2L10 19l3-3.5 4.5 3.5z"/><path d="m8.5 13 9-6.5"/></svg><span>Telegram<small>@future_tr</small></span></a>
+    <a style="--i:4" class="btn" data-kind="open" data-name="channel" href="https://t.me/+ZYItLtbbK2c2NWEy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 12v-1a8 8 0 0 1 16 0v1"/><path d="M4 12h3v6H5a1 1 0 0 1-1-1zM20 12h-3v6h2a1 1 0 0 0 1-1z"/></svg><span><span data-i18n="channel">Telegram channel</span><small data-i18n="channelsub">Join the channel</small></span></a>
+    <a style="--i:5" class="btn" data-kind="open" data-label="Instagram" href="https://www.instagram.com/abror__anvarjonov" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span>Instagram<small>@abror__anvarjonov</small></span></a>
     <div class="row2" style="--i:6">
       <button style="--i:6" class="btn" id="save"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span data-i18n="save">Save contact</span></button>
       <button style="--i:7" class="btn" id="qrbtn"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14v2"/></svg><span data-i18n="qr">QR code</span></button>
@@ -103,6 +103,40 @@ h1{animation:rise .8s .12s both;font-size:30px;line-height:1.1;margin:0;letter-s
   <div class="qrp" id="qrp" hidden><div id="qr"></div><p data-i18n="qrnote">Scan to open this card</p></div>
   <p class="note" id="note" aria-live="polite"></p>
 </main>
+<style>
+.sheet-bg{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,6,16,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sheet-bg.on{opacity:1;visibility:visible}
+.sheet{position:relative;width:100%;max-width:440px;margin:0 12px calc(12px + env(safe-area-inset-bottom));padding:22px 18px 18px;border-radius:30px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(28px) saturate(190%);backdrop-filter:blur(28px) saturate(190%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 24px 60px rgba(0,0,0,.45);transform:translateY(40px) scale(.97);transition:transform .45s cubic-bezier(.2,1.3,.4,1)}
+.sheet-bg.on .sheet{transform:none}
+.sheet h2{margin:0 0 4px;font-size:19px;text-align:center}
+.sheet .sub{margin:0 0 16px;text-align:center;color:var(--mute);font-size:13px;word-break:break-all}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.act{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px;border-radius:20px;border:1px solid var(--line);background:rgba(255,255,255,.1);color:var(--ink);font:500 14px "Space Grotesk",sans-serif;cursor:pointer;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,background .2s}
+.act:active{transform:scale(.95)}.act:hover{background:rgba(255,255,255,.18)}
+.act[aria-pressed=true]{background:rgba(255,255,255,.92);color:#0a0d1a}
+.act[aria-pressed=true] svg{stroke:#0a0d1a;filter:none}
+.act svg{width:24px;height:24px;stroke:#cfe6ff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(124,196,255,.6))}
+.sqr{margin-top:14px;background:#fff;border-radius:22px;padding:16px;text-align:center;color:#0a0d1a;animation:rise .4s both}
+.sqr[hidden]{display:none}
+.sqr div{display:flex;justify-content:center}
+.sqr p{margin:8px 0 0;font-size:13px;color:#4a5170}
+.snote{margin:10px 0 0;min-height:18px;text-align:center;font-size:13px;color:#cfe6ff}
+.sclose{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.1);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+</style>
+<div class="sheet-bg" id="sbg" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle">
+    <button class="sclose" id="sclose" type="button">×</button>
+    <h2 id="stitle"></h2>
+    <p class="sub" id="ssub"></p>
+    <div class="acts">
+      <a class="act" id="sopen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span id="sopenl"></span></a>
+      <button class="act" id="sqrb" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14v2"/></svg><span data-i18n="mqr">QR</span></button>
+      <button class="act" id="sshare" type="button"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg><span data-i18n="mshare">Share</span></button>
+    </div>
+    <div class="sqr" id="sqr" hidden><div id="sqrc"></div><p data-i18n="mscan">Scan to open</p></div>
+    <p class="snote" id="snote" aria-live="polite"></p>
+  </div>
+</div>
 
 </div>
 
@@ -2415,11 +2449,11 @@ var TAG = {
   ru:'To infinity and <b>even beyond it.</b><br>I am a comet — no destination.'
 };
 var T = {
- uz:{call:"Qo‘ng‘iroq qilish",channel:"Telegram kanal",channelsub:"Kanalga qo‘shilish",save:"Kontaktni saqlash",qr:"QR kod",qrnote:"Kartani ochish uchun skanerlang",
+ uz:{call:"Qo‘ng‘iroq qilish",channel:"Telegram kanal",channelsub:"Kanalga qo‘shilish",save:"Kontaktni saqlash",qr:"QR kod",qrnote:"Kartani ochish uchun skanerlang",mcontact:"Bog‘lanish",mopen:"Ochish",mqr:"QR kod",mshare:"Ulashish",mscan:"Skanerlab oching",copied:"Havola nusxalandi",copyfail:"Nusxalab bo‘lmadi",close:"Yopish",
      saved:"Kontakt fayli tayyor.",savefail:"Yuklab bo‘lmadi. Raqamni qo‘lda saqlang."},
- en:{call:"Call",channel:"Telegram channel",channelsub:"Join the channel",save:"Save contact",qr:"QR code",qrnote:"Scan to open this card",
+ en:{call:"Call",channel:"Telegram channel",channelsub:"Join the channel",save:"Save contact",qr:"QR code",qrnote:"Scan to open this card",mcontact:"Contact",mopen:"Open",mqr:"QR code",mshare:"Share",mscan:"Scan to open",copied:"Link copied",copyfail:"Could not copy",close:"Close",
      saved:"Contact file is ready.",savefail:"Download failed. Please save the number manually."},
- ru:{call:"Позвонить",channel:"Telegram-канал",channelsub:"Подписаться на канал",save:"Сохранить контакт",qr:"QR-код",qrnote:"Отсканируйте, чтобы открыть визитку",
+ ru:{call:"Позвонить",channel:"Telegram-канал",channelsub:"Подписаться на канал",save:"Сохранить контакт",qr:"QR-код",qrnote:"Отсканируйте, чтобы открыть визитку",mcontact:"Связаться",mopen:"Открыть",mqr:"QR-код",mshare:"Поделиться",mscan:"Отсканируйте, чтобы открыть",copied:"Ссылка скопирована",copyfail:"Не удалось скопировать",close:"Закрыть",
      saved:"Файл контакта готов.",savefail:"Не удалось скачать. Сохраните номер вручную."}
 };
 var VCARD_PHOTO = "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCADIALYDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6pooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooplxNHbwSTTuEijUu7McAAck0AMvLqCytZbm7mSG3iUu8kjYVQOpJrw/xf+0LptpcNa+F7NdQkU4+0XD+XGf8AdA+Yj34ryv4xfE3UvGupzWWnbhoULFUiB2rLg/ec9/YV5jcTQRoBMvlvnqCCB7AEcVLkWo9z1bV/jZ42vHYLqMFkjdFgiQY+hYE1hr8WfGdnIJ08RakAeglCSLn0IK15vPe3BUqjBo/Trn86qxXlxG5Vl3I3DIRx9R6H8qQ7HuVj+0L41tUQzppl+nGS1qyt+O1h/Kus0T9paOW4hGraOYomwHeGTcB9AQDXzG8yq+UXbnrj5T/+umSP5uTyW/vDg0JiaP0K0Pxbp2t21nfaTci4s7hhG2OqMen054rp6+E/g74yuPDmomG5nK2TsrncMgEHqAO9fYXgrXY9ZtVuIXVoW4VieTx+n0qkyWrHVUUUUxBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXhP7UHjKbTtJt/DenSGOa+XzLmQHG2IHhfxP6Cvdq+H/jpqL698StckacrBDL9mjOM/KgxgD659qUtiorU4Kzhv8AXNSh03Slc7jjav6k17Z4X+DtuLVH1u4kmlIyVBwAaufBPwpaaTpn250D3twAxduSq9hXrChiAAteXXxD5uWOx6uHoR5eaW5w0Xws8MxKN1mWx3LmpP8AhAvDtuhEWnQ89zya7ORGHXnNQvEQuNprBzk+p0KEV0PKNb+Gek3KuYohFn+6Olea658PJ9PZmt3Jj7Feor6QvUbZgcetctqkYIYMuQaqFecXuRUoQktj5gWC6s9TMMzEEcgnivWPhR8R77wnrMa3jtJpkhCTRvztHZhWB8S7CO2mS4jXG7g+9cekp2b3O35VHPrXqU580UzyqkOWTifo7p9zHeWUNxC26ORAyn1BFWK80/Z5vpr74Z2Xn7swyPEpP90Hj/CvS62MAooooAKKKKACiiigAooooAKKKKACiiigAr4F8VDHjfWGlLM0d9KCW7neeK++q+IfjFpMujfFnU4p0/dS3gukA43RuQwA/HI/ConsXDc9f8FqNP8ADMN1duUV139OQPSop/if4fs2ZZDOGB2/dyTVY3msT6NuvrXTdPjRceR5jTEDHcjaOnbmuD1PW4re2aX7JBMgk8sSx25xux0zu/lmvNhBNttXZ6s5uKVnZHq+keNtL1rixmyQMlWBB/I1ryaogxyMYrxLRdTleSWQ2DZhQSS+QR5gXGehxnj3rb8R+J7GKxt2s21ITyABo5rGaM5PQZZQP1pODvZIuM1y3bOq1zxnpFhIEvLyONs429TWBdeLtBvUAgvQzH0U4FcF59vNPI95ZmUqAzlsfKpPU9cUlneaTdFPsmkiPcSFIYDdjrjOM1p7GNrtGTrNuyaNH4g2K6h4emuICJGj+YFeQR3rx63jLzRZJIDdPevc7W8tmjGjzWt3DNcxuELRhkPyk43KSAeOhryrwtpj6n4j06xt0LyT3UcYAHJy2P5V00VZWOSu03c+5vhVpCaL4D0i3SPy2eBJXUjB3MoJzXWU2GNYYkjjGERQqj0Ap1dJyBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXzN8XtniLxNcz39qyXGk6hFawSDo0bOOG+nX8a+ma8d+ImlNF4guR0tr2SOWQDuOAfyI/WubEtxSaO3BRjOUove2hLLZQSyMHjQo3qOMj/ACKzL7w3aXDZIX1wFH+FasEpaEc8/wBajuZpio2FSfTFectD0rcyOeuvDZkWGy0xhGksmLmTGT5eOQD2JqH4paU01iBYKqz2yrJCvqVwQPfpVvWdU1bSI7aG0s0nlnlyxZygCd+QDz7GuX8U+KZIL6AmNnty2JZC+3yx9Mc/Srjdg4pJofo+lWN9ZGZIY0aaMCT5evHIPqKrXng6z+QhRiMkrgEbSfTnirnheeS7FzPa7WtWlJjBBUn1I9s5rTurqRcq8YTH40c0r2TI9mrXZlx6XCljNHOCyhCcknPAyDmuD+EA/wCEf8VaZ4k1OETxNP5cEZzklsrv+oBP416XdktpdwN3zujKCfcYrlvANhDr+u6LYQR8w3ce4A5ComSf/HRXTCTirLqYezjN3lsj64oooruPKCiiigAooooAKKKKACiiigAooooAKKKKACud8YaVJfQw3FtG0k8ORtQgMVPpXRUVM4KceVl06jpyUonjs0ctpM8U8LwuOdj9QD0qO4vkt4jJKQqrySTwK6v4kQJFPZ3Y4MgMTfhyP5muJuoo7pBG67kP3ge9eRWh7OTiezQqe0gpDLzxTpCxqDcwyu3QK4/n2rlb7VtELbJJIPmYkHzFbLHrxXSXVtb2sB+zWiJ/1yXaa5S/S3v3IuIX9NrIP8KuHI0b+7y6mlpt3DGUW1ZGjPTacilupGkdskFT0rK0nSLDTZmuYLdI5SMDHXFaBIZ8g5qUlzaGEpaFTxE//EsW2RnDzAjKnkL3x+dd/wDAfwUdJM+szQeVG6mO0ViSxUn5nOfXAFb/AMKtHhl0y41G5CzJOwjjikQMqbCcsM9yWP8A3yK9EAAAAGAO1ehTpbSZ51TEaOCQUUUV0HIFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAHI/EmMSaZa5/56kf+OmvMFvGs5tswJjzw3pWnq/j+PxR4/vdA0sxvpelwlpJxz5s+4KcH+6OR7nPtUOo2wYdMg9q8rF/xWethP4SLH9pQeX8pUjHesHU7y3LlyqbuelVrvTmVSYGKgfw9qwb1po2+c/N2wKyjy7Gzci5PeR7ScBc+tUZdQLfu4sjPBas2Z3bnHX1pbVNrZPWtUktjJ67n0x8MYxH4H0sDurN+btXUV4J8EPicZ/F+o+CNXaNfKO7TZMYJG0M0R9TySD9R6V73Xpw+FHlT+JhRRRVEhRRRQAUUUUAFFFFABRRRQAUUUUAFFMnmit4XlnkSKJBlndgoUepJry7xl8c/CXh8SRWU7axeJx5dn/qwfeQ/L+WaAPVK8G/aA+LUelW1x4a8NXAbU5AY7u5jPFup6op/vnv6fXp5H40+OHizxW721pcjSdPbgxWRKsR6NJ94/hge1ebuxZiSSSTkk9TTSA9C+Bl+tr4wnt5P+Xq1Kr9VYH+Wa97l2upzXzX8KNSXTfiDpLyxpJFO5t3R+hDjA+hzjmvq6bQop499hc7AR/q5x/Uf4VwYrDylLnid+GxEYx5ZHIXCFcjqPasDWIldCdvI6Gu1vNA1VQQkCye6SKf61zN9omvu5RdJmPvuUD+dc0aU1ujp9rB9Tjxb7iWYcCql7cpZxs57cgV3DeFtYaEJ9mij9S8qj+VYmteD0stPub/AFu/RLe3jaR0t1LNgDpk4A/I1tGlOT2MpVYJbnz3e6jcp4ouNShleG6WfzUkQ4ZCMYIPqMCvs34F/Fq28daemnao8cHiOBPnToLlR/y0T39V7denT4kuX824kkxjexbH1NTWF5c6fdRXVjcTW1zEd0csTlHQ+oI5FeklZWPNk7u5+l9FfG/gf9orxRowjg15IdbtBgbpP3c4H++Bg/iD9a9+8G/Gvwb4n8uIah/Zt63H2e+xHz6B/un88+1FhHpVFIjK6BkYMpGQQcgilpAFFFFABRRRQAUUV89fF346TWF/c6L4N8rzIWMc+oONwDDqIx0OP7x49B3oA9s8TeJ9F8MWn2nXdRt7OM/dDt8z/wC6o5P4CvDvGf7R0aB4PCOmmRugur3gfURg5/Mj6V88atql7qt7Jealdz3d1IcvLM5dj+JrPLZqrAdH4s8a+IPFUpk1/Vbi6TOVg3bIl+iDA/SuUuZWkIReB6CnSNgE1HAMsWNAFq3UIuBTyKahwTQzBVLOQFHUmmAh3oyvGxSRSGVgeQRyCK+1vhN4lh8X+DbK/JX7SF8m5Tukq/e/A8Eexr4RvdWaRvLtMhf7+OT9PSvbf2WdYubLxZeac907W1zamVomGRvRlAb24YikB9WyWYzwv5VA9kD3NXYn3oCDUcjkHgmgDNlsAeNpxXgf7S3iKKytLfw1YuPPmxPdlf4UH3EP1PP0A9a+jNhbG6vgH4j6peT+P9fmvJXlLX0wIfqAHKgD0wAB+FAGMetJ60m8MAyHKnpSsfkPqeKBDoxlF+lTJwKRRwBTwKBnXeDviJ4o8Iuv9iatPHADzbSnzIT/AMAbgfhg17v4M/aUsrjy4PFumPaydDdWfzp9Sh+YfgTXy3S5osB+ifhrxPovie0+06DqVtexD7wjf5l/3lPI/EVsV+b+k6rfaTfR3mmXc9pdRnKywuVYfiK+p/gR8aZfFF9H4e8UGMaoy/6NdKNouCBkqw6BscjHB+vVWA95ooopAeefHfxa/hLwBdy2kmzUb0/ZLYg8qWHzMPoufxxXxE8nzuPTmvbP2pfEf9peN4NJifNvpUOGAPHmvhm/IbR+deFs374f7QxVICUthCaijbJ5pzn901QxHmmA649KdAAFptwPnp0f3aAHPIIgWKsfZRk1n3cdxdLmU7IxyIx/WrzHkUrcoaAMe2tdrA16L8Gbx7P4j6RgkJMXgYDvlTj9QK4qMAMRXSeAnMPjfQnXqLyP9TikB9y6c5+zDntVqJdxJPSqWnjFpH7itGIYjoARiBlzwqjJr85vFFz/AGj4g1K7wAbi5kl4/wBpyf61+iGsuYdEv5V6rbyEfgpr85gpaQsep60AQQboiQeUP6VbhG9938K9Pc1IiD0qTGBjpQIAMGnGkFDcCgYopTwM0xeaSc/JQAZ5qzpd9Pp9/Be2cjR3NvIssTqcFWU5BqkD8uadGdrL+tAH6N+D9bi8SeF9L1i3xsvLdJcD+FiPmH4HI/CivIv2Stf+3eCr7RpXzLptxuQE/wDLOTkf+PB/zoqQPmTxRq02ta7f6ndHM13O8zexY5x+HSsKY4Ct6Gp525qtJypHrVgSTHENRQnpTN5a39xjNLEc7RQBYn5enD7tJMPnpuaAButO/hphNKDQBGBiSuj8BR+d420RB3u4/wCdc8eDXafB22+1fEjRFPIWUyfkppMD7TgXbDEvoBV4cIKpp1WracsBQBV8QIX0K9jAyXgdcfVTX52BdrkHscV+jOpjdAyeoxX556rAbXVr63YYMVxIhH0Yj+lAEKDvSNyad0WmfxUwHAU1zTulMk9qQDl+tR3JxGTTlPFR3h/ck+mKAGA5QD14p6nJJqENwPbmpV6CgR6J8I/Hdx4E1e7voI/NW4t/JZM8Z3Ag/hg/nRXD2pwCDRRYY6Y8iq7nBqaU8Zqu7AimAxPuyjtkGpLblhUcOP3mDnoamtOZBSAnnPzmoqfPy5qMUwA05aZ3pwoAVjzXp37Ott5/xCjlIz5Fu7fQkgV5gx4r2f8AZlt/+Jzql1j7sccY/Ek0mB9QRtyKvWvLZ9KzITkCtW2G2OgCG/PFfCPxMtPsPxD8RQYwBeyMB7Md39a+7L018bftCWf2T4p6g2MC4himHvlcH/0GgDzljxTPelPNNbigAJprUZ9KDQALTZxmJh7UuaRqAKsTbiPQCp1OSTVOI7Sw7gkVcTgUCLELYzRTENFAyzL93FVWTPfFFFADYcCZlBz8mf1q1ZD5ifSiigAmOWplFFMAo6UUUgEbO2voT9my08vR765xzLc7c+yqP8TRRQwPoC0ySK2U4QUUUAVLvmvln9qiy8rxbo94BgT2ZjJ90c//ABVFFAHiY6U1jRRQAzvSmiigBtIaKKBFM8XD/XNWU4HuaKKBky9KKKKAP//Z";
@@ -2481,6 +2515,53 @@ $("save").onclick=function(){
     n.textContent=T[lang].saved;
   }catch(e){n.textContent=T[lang].savefail}
 };
+
+// Link menu: contact / QR / share
+var cur=null,lastBtn=null;
+function linkName(a){return a.getAttribute("data-name")?T[lang][a.getAttribute("data-name")]:a.getAttribute("data-label")}
+function linkShown(h){return h.replace(/^tel:/,"").replace(/^mailto:/,"").replace(/^https?:\/\/(www\.)?/,"")}
+function fillSheet(){
+  if(!cur)return;
+  $("stitle").textContent=linkName(cur);
+  $("ssub").textContent=linkShown(cur.getAttribute("href"));
+  $("sopenl").textContent=T[lang][cur.getAttribute("data-kind")==="contact"?"mcontact":"mopen"];
+  $("sclose").setAttribute("aria-label",T[lang].close);
+}
+function openSheet(a){
+  cur=a;lastBtn=a;
+  var h=a.getAttribute("href"),o=$("sopen");o.href=h;
+  if(/^https?:/.test(h)){o.target="_blank"}else{o.removeAttribute("target")}
+  $("sqr").hidden=true;$("sqrb").setAttribute("aria-pressed","false");$("snote").textContent="";
+  var q=window.__qr(0,"M");q.addData(h);q.make();
+  $("sqrc").innerHTML=q.createSvgTag({cellSize:6,margin:0,scalable:true});
+  var sv=$("sqrc").querySelector("svg");if(sv){sv.style.width="190px";sv.style.height="190px";sv.setAttribute("role","img");sv.setAttribute("aria-label","QR")}
+  fillSheet();
+  $("sbg").classList.add("on");$("sbg").setAttribute("aria-hidden","false");
+  setTimeout(function(){$("sopen").focus()},50);
+}
+function closeSheet(){
+  $("sbg").classList.remove("on");$("sbg").setAttribute("aria-hidden","true");
+  if(lastBtn)lastBtn.focus();cur=null;
+}
+document.querySelectorAll("a.btn[data-kind]").forEach(function(a){
+  a.addEventListener("click",function(e){e.preventDefault();openSheet(a)});
+});
+$("sclose").onclick=closeSheet;
+$("sbg").addEventListener("click",function(e){if(e.target===$("sbg"))closeSheet()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&cur)closeSheet()});
+$("sopen").addEventListener("click",function(){setTimeout(closeSheet,300)});
+$("sqrb").onclick=function(){var p=$("sqr");p.hidden=!p.hidden;this.setAttribute("aria-pressed",String(!p.hidden))};
+$("sshare").onclick=function(){
+  if(!cur)return;
+  var h=cur.getAttribute("href"),web=/^https?:/.test(h),name=linkName(cur),txt=web?h:linkShown(h);
+  var data=web?{title:name,url:h}:{title:name,text:txt};
+  if(navigator.share){navigator.share(data).catch(function(){});return}
+  var n=$("snote");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){n.textContent=T[lang].copied},function(){n.textContent=T[lang].copyfail});
+  }else{n.textContent=T[lang].copyfail}
+};
+var _render=render;render=function(){_render();fillSheet()};
 
 render();
 </script>
