@@ -1,6 +1,6 @@
 # Abrorbek Anvarjonov — Digital Card
 
-Personal digital business card (Uzbek / English), liquid-glass style.
+Personal digital business card (Uzbek / English / Russian), liquid-glass style.
 
 Live: https://upgradeteam.github.io/business-card/
 
